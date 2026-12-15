@@ -15,6 +15,7 @@
   const LINKS = {
     curso: '',            // checkout ou página do Curso online
     comunidade: '',       // página de adesão da Comunidade Milhas com Fran
+    listaEspera: '',      // lista de espera da Imersão (turma de janeiro de 2027)
   };
 
   // E-books: a pessoa preenche nome, e-mail e telefone no próprio cartão; os dados
@@ -46,6 +47,7 @@
     comunidade: 'Olá, Fran! Vim pelo site e quero conhecer a Comunidade Milhas com Fran.',
     imersao: 'Olá, Fran! Vim pelo site e quero reservar minha vaga na Imersão Milhas com Fran Carrillo',
     imersaoSemTurma: 'Olá, Fran! Vim pelo site e quero saber as próximas turmas da Imersão Milhas com Fran Carrillo.',
+    listaEspera: 'Olá, Fran! Vim pelo site e quero entrar na lista de espera da Imersão Milhas com Fran Carrillo de janeiro de 2027.',
   };
 
   const html = document.documentElement;
@@ -474,28 +476,31 @@
     return `${g('year')}-${g('month')}-${g('day')}`;
   })();
   const turmas = $$('input[name="turma"]');
-  turmas.forEach((r) => {
-    if (r.dataset.date && r.dataset.date < todaySP) { // turma vencida: some da página
-      r.checked = false;
-      r.disabled = true;
-      r.closest('.dep').hidden = true;
+  // turmas: só roda quando houver turmas na página (hoje a imersão mostra a lista de espera)
+  if (turmas.length && reserve) {
+    turmas.forEach((r) => {
+      if (r.dataset.date && r.dataset.date < todaySP) { // turma vencida: some da página
+        r.checked = false;
+        r.disabled = true;
+        r.closest('.dep').hidden = true;
+      }
+    });
+    const abertas = turmas.filter((r) => !r.disabled);
+    if (abertas.length && !abertas.some((r) => r.checked)) abertas[0].checked = true;
+    if (!abertas.length) {
+      $('.departures__empty').hidden = false;
+      $('.departures__head').hidden = true;
+      $('.stub__pick').hidden = true;
     }
-  });
-  const abertas = turmas.filter((r) => !r.disabled);
-  if (abertas.length && !abertas.some((r) => r.checked)) abertas[0].checked = true;
-  if (!abertas.length) {
-    $('.departures__empty').hidden = false;
-    $('.departures__head').hidden = true;
-    $('.stub__pick').hidden = true;
+    const updateTicket = () => {
+      const sel = $('input[name="turma"]:checked');
+      if (!sel) { reserve.href = waLink(WA_MESSAGES.imersaoSemTurma); return; }
+      pick.textContent = sel.dataset.short;
+      reserve.href = waLink(`${WA_MESSAGES.imersao} — turma de ${sel.dataset.label}.`);
+    };
+    turmas.forEach((r) => r.addEventListener('change', updateTicket));
+    updateTicket();
   }
-  const updateTicket = () => {
-    const sel = $('input[name="turma"]:checked');
-    if (!sel) { reserve.href = waLink(WA_MESSAGES.imersaoSemTurma); return; }
-    pick.textContent = sel.dataset.short;
-    reserve.href = waLink(`${WA_MESSAGES.imersao} — turma de ${sel.dataset.label}.`);
-  };
-  turmas.forEach((r) => r.addEventListener('change', updateTicket));
-  updateTicket();
 
   const barcode = $('.barcode');
   if (barcode) {

@@ -1050,6 +1050,13 @@ button.tag__btn { border: 0; cursor: pointer; }
    ========================================================================== */
 .offer__desc { max-width: 52ch; margin: 1.4rem auto 0; font-size: 1.08rem; color: var(--text); }
 .departures__empty { margin: 1rem 0 0; padding: 1rem; border: 1px dashed rgba(17, 18, 18, .3); font-weight: 600; color: var(--ink); }
+.departures__title { margin: 0 0 .8rem; font: 800 1.35rem/1 var(--f-display); text-transform: uppercase; letter-spacing: .02em; }
+/* lista de espera: a linha da próxima turma fica acesa, como no painel de embarque */
+.dep--wait { cursor: default; background: var(--ink); color: #fff; border-bottom: 1px solid rgba(17, 18, 18, .12); }
+.dep--wait:hover { background: var(--ink); }
+.dep--wait .dep__status { line-height: 1.35; }
+.dep--wait .dep__status::before { flex: none; background: #3ddc84; animation: blink 1s steps(2, jump-none) infinite; }
+.departures__note { margin: 1rem 0 0; font-size: .95rem; line-height: 1.5; color: #4d4943; }
 
 /* ==========================================================================
    CURADORIA DE MILHAS (seção clara)
@@ -1194,6 +1201,10 @@ button.tag__btn { border: 0; cursor: pointer; }
   .departures__head, .dep { grid-template-columns: .8fr 1.5fr 1fr; gap: .5rem; }
   .dep { padding: .9rem .6rem; font-size: 1.1rem; }
   .departures__head { padding-inline: .6rem; }
+  /* lista de espera no celular: mês e datas na linha de cima, situação embaixo */
+  .departures--wait .departures__head { display: none; }
+  .dep--wait { grid-template-columns: auto 1fr; column-gap: 1.2rem; row-gap: .75rem; padding: 1rem; }
+  .dep--wait .dep__status { grid-column: 1 / -1; }
   .printer__slot { margin: 0 -8px; }
   .printer__paper { padding: 0 6px 40px; }
   .footer__grid { grid-template-columns: 1fr; }

@@ -6,7 +6,7 @@ Site estático: abra `index.html` no navegador ou publique a pasta em qualquer h
 
 ## Estrutura
 
-- `index.html` — conteúdo, SEO e dados estruturados (Person + Event de cada turma)
+- `index.html` — conteúdo, SEO e dados estruturados (Person; Event de cada turma quando houver datas)
 - `css/style.css` — identidade (grafite das fotos, vermelho da marca, branco) e layout
 - `js/main.js` — configuração de links e WhatsApp, turmas, curadoria, painel split-flap, checklist, etiquetas, hodômetro, depoimentos e animações (GSAP + Lenis)
 - `assets/` — fotos da Fran, selo "Milhas com Fran Carrillo", prints de depoimentos e favicon
@@ -14,7 +14,7 @@ Site estático: abra `index.html` no navegador ou publique a pasta em qualquer h
 ## Configurações rápidas (topo do `js/main.js`)
 
 - `WA_NUMBER` — WhatsApp oficial da Fran.
-- `LINKS` — checkout/página do **curso**, da **comunidade** e de cada **e-book**. Enquanto um link estiver vazio, o botão abre o WhatsApp da Fran com a mensagem daquele produto (nenhum botão fica sem destino).
+- `LINKS` — checkout/página do **curso**, da **comunidade** e da **lista de espera da imersão** (`listaEspera`). Enquanto um link estiver vazio, o botão abre o WhatsApp da Fran com a mensagem daquele produto (nenhum botão fica sem destino).
 - `WA_MESSAGES` — mensagem inicial de cada botão.
 
 Preços do curso e da comunidade **não aparecem** na página até serem aprovados. Ao aprovar, incluir no `index.html` (cartões e painel de produtos).
@@ -36,16 +36,18 @@ Cada cartão tem o botão **Pegar meu e-book**: abre um formulário no próprio 
 - O WhatsApp guarda a prévia de um link já enviado. Para conferir uma mudança, mande o link com algo no final (ex.: `https://www.francarrillo.com.br/?v=2`).
 - **Pendente:** o vídeo de depoimento (Marcelo Silvério) ainda aponta para o WordPress antigo (`wp-content/.../depoimento_marcelosilverio.mov`), que não existe mais. Falta o arquivo do vídeo, convertido para MP4, para hospedar no próprio site.
 
-## Atualizar as turmas da imersão
+## Imersão: lista de espera e turmas
 
-No `index.html`, procure por "Escolha sua turma". Cada turma é um `<label class="dep">` com:
+**Agora (desde 14/12/2026):** sem turmas com data. O bilhete mostra "Próxima turma: Janeiro/2027 · Lista de espera aberta" e o botão **Entrar na lista de espera**, que usa `LINKS.listaEspera` no `js/main.js`. Enquanto esse link estiver vazio, o botão abre o WhatsApp da Fran com a mensagem `listaEspera`. A barra fixa do celular e a linha da imersão no painel de produtos também falam da lista de espera.
+
+**Para voltar a vender turmas:** no `index.html`, troque o bloco `<div class="departures departures--wait">` (comentário "LISTA DE ESPERA") por um `<fieldset class="departures">` com a legenda "Escolha sua turma" e uma `<label class="dep">` por turma (veja o commit `6da378e` para o modelo). Cada turma tem:
 
 - `data-date="AAAA-MM-DD"` — a turma **some sozinha** depois dessa data; se todas passarem, aparece "Novas turmas em breve";
 - `data-label` — texto que vai na mensagem do WhatsApp (ex.: `sábado, 28/11/2026, das 08h às 12h`);
 - `data-short` — texto do bilhete (ex.: `Sáb 28/11 · 08h`);
 - a turma com `checked` é a pré-selecionada.
 
-Atualize também os dois blocos `Event` (startDate/endDate) no JSON-LD do `<head>`.
+No bilhete, volte o "Turma escolhida" (`<b data-pick>`) e o botão "Reservar minha vaga" com `data-reserve`; o `js/main.js` só monta a reserva quando encontra turmas. Inclua também um bloco `Event` (startDate/endDate) por turma no JSON-LD do `<head>`.
 
 Ao alterar `css/style.css` ou `js/main.js`, aumente o número de versão (`?v=`) nas referências do HTML.
 

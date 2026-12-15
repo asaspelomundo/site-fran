@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/hero-fran.webp">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
   <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
@@ -43,32 +43,6 @@
       "url": "https://www.francarrillo.com.br/",
       "jobTitle": "Mentora em milhas aéreas",
       "sameAs": ["https://www.instagram.com/francarrillooficial/"]
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "Event",
-      "name": "Imersão Milhas com Fran Carrillo",
-      "description": "Experiência presencial de quatro horas para entender pontos e milhas e aprender estratégias para aproveitar melhor as oportunidades.",
-      "startDate": "2026-11-28T08:00:00-03:00",
-      "endDate": "2026-11-28T12:00:00-03:00",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "eventStatus": "https://schema.org/EventScheduled",
-      "location": { "@type": "Place", "name": "São Roque/SP", "address": { "@type": "PostalAddress", "addressLocality": "São Roque", "addressRegion": "SP", "addressCountry": "BR" } },
-      "organizer": { "@type": "Person", "name": "Fran Carrillo", "url": "https://www.francarrillo.com.br/" },
-      "offers": { "@type": "Offer", "price": "397", "priceCurrency": "BRL", "url": "https://www.francarrillo.com.br/#imersao" }
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "Event",
-      "name": "Imersão Milhas com Fran Carrillo",
-      "description": "Experiência presencial de quatro horas para entender pontos e milhas e aprender estratégias para aproveitar melhor as oportunidades.",
-      "startDate": "2026-11-30T18:30:00-03:00",
-      "endDate": "2026-11-30T22:30:00-03:00",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "eventStatus": "https://schema.org/EventScheduled",
-      "location": { "@type": "Place", "name": "São Roque/SP", "address": { "@type": "PostalAddress", "addressLocality": "São Roque", "addressRegion": "SP", "addressCountry": "BR" } },
-      "organizer": { "@type": "Person", "name": "Fran Carrillo", "url": "https://www.francarrillo.com.br/" },
-      "offers": { "@type": "Offer", "price": "397", "priceCurrency": "BRL", "url": "https://www.francarrillo.com.br/#imersao" }
     }
   ]
   </script>
@@ -205,7 +179,7 @@
           <div class="dboard__head" aria-hidden="true"><span>Produto</span><span>Formato</span><span>Valor</span><span></span></div>
           <a class="drow" role="listitem" href="#imersao">
             <span class="drow__name">Imersão presencial</span>
-            <span class="drow__info">Presencial · 4 horas · São Roque/SP</span>
+            <span class="drow__info">Presencial · São Roque/SP · Lista de espera: jan/2027</span>
             <span class="drow__price"><s>R$ 997</s> R$ 397</span>
             <span class="drow__go">Ver <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
           </a>
@@ -268,21 +242,16 @@
                   <div><dt>Pagamento</dt><dd>À vista ou até 4x sem acréscimo</dd></div>
                 </dl>
 
-                <fieldset class="departures">
-                  <legend>Escolha sua turma</legend>
-                  <div class="departures__head" aria-hidden="true"><span>Data</span><span>Horário</span><span>Dia</span></div>
-                  <!-- TURMAS: edite as linhas abaixo. data-date (AAAA-MM-DD) faz a turma sumir sozinha depois que a data passar.
-                       data-label vai na mensagem do WhatsApp; data-short aparece no bilhete. -->
-                  <label class="dep">
-                    <input type="radio" name="turma" value="28/11" data-date="2026-11-28" data-short="Sáb 28/11 · 08h" data-label="sábado, 28/11/2026, das 08h às 12h" checked>
-                    <span class="dep__date">28/11</span><span class="dep__time">08h – 12h</span><span class="dep__status">Sábado</span>
-                  </label>
-                  <label class="dep">
-                    <input type="radio" name="turma" value="30/11" data-date="2026-11-30" data-short="Seg 30/11 · 18h30" data-label="segunda-feira, 30/11/2026, das 18h30 às 22h30">
-                    <span class="dep__date">30/11</span><span class="dep__time">18h30 – 22h30</span><span class="dep__status">Segunda-feira</span>
-                  </label>
-                  <p class="departures__empty" hidden>Novas turmas em breve. Fale com a Fran para saber as próximas datas.</p>
-                </fieldset>
+                <!-- LISTA DE ESPERA: enquanto a turma de janeiro não tem data, a imersão mostra este quadro.
+                     O botão usa LINKS.listaEspera no js/main.js. Para voltar a vender turmas, veja o README. -->
+                <div class="departures departures--wait">
+                  <p class="departures__title">Próxima turma</p>
+                  <div class="departures__head" aria-hidden="true"><span>Mês</span><span>Datas</span><span>Situação</span></div>
+                  <div class="dep dep--wait">
+                    <span class="dep__date">Jan/2027</span><span class="dep__time">Em breve</span><span class="dep__status">Lista de espera aberta</span>
+                  </div>
+                  <p class="departures__note">As datas da turma de janeiro de 2027 ainda serão divulgadas. Entre na lista de espera para receber o aviso assim que estiverem definidas.</p>
+                </div>
               </div>
 
               <div class="ticket__stub">
@@ -291,10 +260,10 @@
                 <p class="price"><span>R$</span>397</p>
                 <p class="price-alt">à vista ou em até <strong>4x sem acréscimo</strong></p>
 
-                <div class="stub__pick"><span class="lbl">Turma escolhida</span><b data-pick>Sáb 28/11 · 08h</b></div>
+                <div class="stub__pick"><span class="lbl">Próxima turma</span><b>Janeiro/2027</b></div>
 
-                <a class="btn btn--red btn--block magnetic" data-reserve target="_blank" rel="noopener" href="https://wa.me/5511932688548">
-                  <span>Reservar minha vaga</span>
+                <a class="btn btn--red btn--block magnetic" data-link="listaEspera" target="_blank" rel="noopener" href="https://wa.me/5511932688548">
+                  <span>Entrar na lista de espera</span>
                   <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </a>
 
@@ -621,8 +590,8 @@
 
   <!-- barra fixa no celular -->
   <div class="mbar">
-    <div><small>Imersão presencial</small><b>R$ 397 <span>à vista ou até 4x sem acréscimo</span></b></div>
-    <a class="btn btn--red btn--sm" href="#imersao"><span>Reservar minha vaga</span></a>
+    <div><small>Imersão presencial</small><b>Janeiro/2027 <span>lista de espera aberta</span></b></div>
+    <a class="btn btn--red btn--sm" href="#imersao"><span>Entrar na lista</span></a>
   </div>
 
   <!-- botão fixo do WhatsApp (celular e computador): abre direto a conversa com a Fran -->
@@ -643,6 +612,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Draggable.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/InertiaPlugin.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
-  <script src="js/main.js?v=7" defer></script>
+  <script src="js/main.js?v=8" defer></script>
 </body>
 </html>
